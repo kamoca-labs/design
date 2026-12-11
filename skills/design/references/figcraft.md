@@ -3,17 +3,52 @@
 ## Contents
 
 - [Setup](#setup)
+- [Find the CLI](#find-the-cli)
+- [Choose the mode](#choose-the-mode)
+- [Register and verify](#register-and-verify)
+- [Live collaboration links](#live-collaboration-links)
+- [Document work](#document-work)
 - [State board](#state-board)
 - [Editing mechanics](#editing-mechanics)
 - [Offline coverage audit](#offline-coverage-audit)
 
 ## Setup
 
-Follow `design:connect`. This reference targets the standalone FigCraft editor documented at [FigCraft MCP](https://figcraft.run/mcp). There are other projects with the same name. Inspect the supplied URL or installation and clarify only if the intended product is ambiguous.
+Follow `design:connect`. This reference targets the standalone FigCraft editor and its MCP server, documented at [FigCraft MCP for Claude](https://figcraft.net/guides/figcraft-mcp-claude). There are other projects with the same name. Inspect the supplied URL or installation and clarify only if the intended product is ambiguous. The commands below match FigCraft 0.20. Check `figcraft-cli --help` and `figcraft-cli mcp --help` on the installed version first, and follow them where they differ.
 
-Verify the installed app/CLI and current official commands before configuring. The documented modes are `figcraft-cli mcp` (headless) and `figcraft-cli mcp --attach 7979` for an app started with `figcraft --control 7979`. The browser editor is not the local MCP server. Use the actual executable path; do not invent a cross-machine absolute path in tracked configuration. A `figcraft://join` link carries a session token: never write it to a file.
+## Find the CLI
 
-[The MCP example](../assets/figcraft.mcp.example.json) assumes the verified CLI is available on PATH. Merge the chosen server only. Use a local override when an absolute executable path is required. Use attached mode only when the user wants the running editor controlled.
+The MCP server ships with the desktop downloads; the browser editor is not an MCP server. On Linux the AppImage bundles the CLI: `<FigCraft.AppImage> cli <args>` runs it wherever a guide writes `figcraft-cli <args>`. No `figcraft-cli` is on PATH unless someone added one. Never use the `/tmp/.mount_*` path of a running AppImage: it changes on every launch.
+
+Use the absolute path of the executable in the MCP configuration. A command found only through the shell PATH (such as `~/.local/bin`) can work in a terminal and fail when the Claude app starts the server. Do not write a machine's absolute path into tracked configuration.
+
+## Choose the mode
+
+- **Open window, through ArtCraft Launcher.** Plain `figcraft-cli mcp` finds the open FigCraft window while the Launcher's "Let AI agents use Craft apps" is on. In Launcher 0.15 that switch appears only when its AI-MCP feature flag is on. Do not turn on an undocumented flag without the user. Without the switch, plain `mcp` falls back to headless and exits with `headless mcp requires both --automation-read-root and --automation-write-root`.
+- **Open window, through the control port.** Start the app with `figcraft --control 7979` and run `figcraft-cli mcp --attach 7979 --timeout 300`. The agent edits the open document live and shows as an agent in the presence bar. FigCraft 0.20 marks `--attach` as deprecated, but it works and the official guide still documents it. `--timeout` is accepted only with `--attach`.
+- **Headless.** `figcraft-cli mcp --headless --automation-read-root DIR --automation-write-root DIR` works on files without a window, confined to those folders. Use it for renders, exports and checks of files on disk, not to edit a document someone has open.
+
+Use an open-window mode when the user wants the running editor changed.
+
+## Register and verify
+
+Machine paths and ports are local facts: register the server in the local scope, for example `claude mcp add -s local figcraft -- /abs/path/FigCraft.AppImage cli mcp --attach 7979 --timeout 300`. Merge only the chosen server and preserve the others. [The MCP example](../assets/figcraft.mcp.example.json) shows the shape; replace the placeholder path.
+
+For the control port, the app must stay running. Start it in a terminal that persists (a terminal tab or the launcher's launch options), not in a command run from the chat or a background task of the session, which ends with it. Only one window can own the port; a second one logs `Address already in use`. Check with `ss -ltn | grep 7979`.
+
+`claude mcp get figcraft` runs the server from the shell and can report Connected while the session's copy failed. A session loads MCP servers when it starts: after registering, verify discovery and a read (`inspect_ui`, `page.list`) in a new session. When the tools are missing, fix the registration and start a new session. Do not drive the CLI's MCP over stdio from ad hoc scripts instead.
+
+Before closing or restarting FigCraft, have the document saved, or confirm it is on disk with `figcraft-cli info <file>`.
+
+## Live collaboration links
+
+A `figcraft://join` link carries a session token: never write it to a file. It joins a session another app hosts, as a guest. Prefer an open-window mode for the user's own document. If a guest session is the only way in:
+
+- A headless server must allow the host: `--automation-allow-server ws://HOST:PORT`. Wait until `collab.peers` reports `live` and `page.list` shows the expected pages before any change.
+- `save_file` inside a joined session renames the shared document to the saved file name; restore it with `file.rename`. Back up from a file on disk instead.
+- The host's own undo may not reverse a guest's changes; make the backup first.
+
+## Document work
 
 Inspect the document structure and available commands. Reuse variables, text styles and components. Every color, radius and spacing comes from a variable; no raw values. Use auto layout and component variants for responsive and state differences when supported.
 
@@ -42,6 +77,7 @@ A screen proposal is a full grid: **every applicable state, at every width of th
 
 - Save with `file.save` after each adjustment and check a screenshot. The app keeps changes in memory until saved.
 - Generate a repeated set (a row of states, a theme block) in one `batch`, naming created nodes with `as` and referencing them with `$ref`.
+- To move frames to other pages, check prototype interactions first. A `navigate` between frames that end on different pages needs the user's decision. `object.moveToPage` keeps page coordinates, so lay the frames out again on the new page, in the same `batch`.
 - Find node ids with `edit.findReplace` using `layerNames` and `select: false`.
 - Text clipped inside auto layout: set the text to `textAutoResize: widthAndHeight` and the parent frame to `sizingH: hug`. Text that must wrap uses `fill` width with `textAutoResize: height`; single-line labels that must truncate use an ellipsis.
 - Parents of an element with a focus ring do not clip (`clip` off), or the ring is cut.

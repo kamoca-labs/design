@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1 (2026-12-11)
+
+### Bug fixes
+
+- `references/figcraft.md` matches FigCraft 0.20. Plain `figcraft-cli mcp` is no longer called headless: it reaches the open window only through the ArtCraft Launcher's agent switch, and otherwise it fails without the automation roots. The open window is reached with `--control` and `--attach`, and `--timeout` works only with `--attach`.
+- On Linux the AppImage runs the CLI as `<AppImage> cli`. The MCP configuration uses the absolute path, because a command found only through the shell PATH can fail when the Claude app starts the server.
+- The reference registers the server in local scope and verifies its tools in a new session. `claude mcp get` alone can report Connected while the session failed.
+- New cautions: keep the app running in a persistent terminal, and do not drive the MCP from ad hoc scripts. A `save_file` inside a joined collaboration session renames the shared document. Moving frames to another page keeps their coordinates.
+- `assets/figcraft.mcp.example.json` uses an absolute AppImage path with `cli mcp --attach 7979`.
+
 ## 0.3.0 (2026-11-20)
 
 ### Changed
@@ -41,7 +51,7 @@
 - `scripts/verify.py` guards the structure. Only the entry skills are visible, each description has 300 characters or less, each reference is linked from a SKILL.md and links no other reference, a long reference starts with a table of contents, and no file names a moved skill.
 - `scripts/skill-budget.ts` prints the skills visible to Claude and their description characters.
 
-## 0.1.0 — 2026-11-02
+## 0.1.0 (2026-11-02)
 
 Initial version. Repository history begins with this system; no earlier bug-fix release is recorded.
 

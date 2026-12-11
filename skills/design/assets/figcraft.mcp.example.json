@@ -2,8 +2,8 @@
   "mcpServers": {
     "figcraft": {
       "type": "stdio",
-      "command": "figcraft-cli",
-      "args": ["mcp"]
+      "command": "/absolute/path/to/FigCraft.AppImage",
+      "args": ["cli", "mcp", "--attach", "7979", "--timeout", "300"]
     }
   }
 }
