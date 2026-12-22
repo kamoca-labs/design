@@ -53,20 +53,46 @@ def check_structure():
         description = re.search(r'^description: (.*)$', text, re.M).group(1)
         assert len(description) <= DESCRIPTION_LIMIT, f'Description over {DESCRIPTION_LIMIT}: {skill}'
     linked = '\n'.join(skills.values())
-    references = sorted((ROOT / 'skills').glob('*/references/*.md'))
+    references = sorted((ROOT / 'skills').glob('*/references/**/*.md'))
+    for path in references:
+        assert path.parent.name != 'references', f'Reference outside a domain folder: {path}'
+    names = [path.name for path in references]
+    duplicates = sorted({name for name in names if names.count(name) > 1})
+    assert not duplicates, f'Reference names are not unique: {duplicates}'
+    resolved = {path.resolve() for path in references}
     for path in references:
         text = path.read_text()
-        assert f'references/{path.name}' in linked, f'Reference not linked from a SKILL.md: {path}'
+        skill_folder = next(folder for folder in path.parents if folder.name == 'references').parent
+        citation = path.relative_to(skill_folder).as_posix()
+        assert citation in linked, f'Reference not linked from a SKILL.md: {path}'
         for link in re.findall(r'\]\(([^)#]+\.md)', text):
             target = (path.parent / link).resolve()
-            assert target.parent.name != 'references', f'Reference links a reference: {path}: {link}'
+            assert target not in resolved, f'Reference links a reference: {path}: {link}'
         if text.count('\n') > 100:
             assert re.search(r'^## Contents$', text[:600], re.M), f'Missing table of contents: {path}'
     pattern = re.compile(r'design:(' + '|'.join(MOVED) + r')\b(?!-)')
     for path in [ROOT / 'README.md', ROOT / 'USAGE.md', *(ROOT / 'skills').rglob('*.md')]:
         found = pattern.search(path.read_text())
         assert not found, f'Moved skill named as a skill: {path}: {found.group(0)}'
+    check_citations()
     print(f'Structure: {len(visible)} entry skills, {len(references)} references verified')
+
+
+def check_citations():
+    pattern = re.compile(r'[\w./${}-]*references/[\w./-]+\.md')
+    for path in (ROOT / 'skills').glob('*/SKILL.md'):
+        for cited in pattern.findall(path.read_text()):
+            assert (path.parent / cited).is_file(), f'Missing reference: {path}: {cited}'
+    prefix = '${CLAUDE_PLUGIN_ROOT}/'
+    for path in (ROOT / 'agents').glob('*.md'):
+        assert not re.search(r'^model:', path.read_text(), re.M), (
+            f'The session chooses the model of an agent at each start: {path}'
+        )
+        for cited in pattern.findall(path.read_text()):
+            assert cited.startswith(f'{prefix}skills/design/references/'), (
+                f'Reference cited without the plugin root: {path}: {cited}'
+            )
+            assert (ROOT / cited.removeprefix(prefix)).is_file(), f'Missing reference: {path}: {cited}'
 
 
 def check_upstream():

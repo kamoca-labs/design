@@ -8,7 +8,7 @@ argument-hint: "[screen or flow]"
 
 **Rule:** every UI task assesses applicable states. New screens need a state contract, not just a screenshot of the successful path.
 
-Read [the shared workflow](../design/references/workflow.md). Use bundled harden/onboard playbooks when implementing recovery or first-use experiences.
+Read [the shared workflow](../design/references/flow/workflow.md). Use bundled harden/onboard playbooks when implementing recovery or first-use experiences.
 
 ## Required assessment
 

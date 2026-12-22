@@ -2,7 +2,7 @@
 
 **Rule:** the same content role uses the same treatment across the product; hierarchy and readability follow the actual content and task.
 
-With the Read tool, read the shared workflow (`workflow.md` in this folder) and the bundled typeset playbook. Inspect fonts, text styles and rendered content before selecting replacements.
+With the Read tool, read the shared workflow (`flow/workflow.md` in `references/`) and the bundled typeset playbook. Inspect fonts, text styles and rendered content before selecting replacements.
 
 1. Inventory the current family, available weights, licenses/source, fallback stack and loading behavior. Reuse the brand's choices. Do not assume a font is installed or add a remote font service without considering existing project constraints.
 2. Map roles: display where needed, headings, body, labels, help text, captions, controls, code and numeric/tabular data. Record size, weight, line height and tracking in existing tokens.

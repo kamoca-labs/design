@@ -8,7 +8,7 @@ Implementation values live in token files and components. DESIGN.md explains sem
 
 ## Bundled Impeccable
 
-Resolve [the bundled skill](../../../upstream/impeccable/SKILL.md) relative to this file. Its base is the directory `upstream/impeccable` inside this plugin. Read that SKILL.md, then only the playbook appropriate to the request. Run its context launcher once per session with the user's project as cwd, if available.
+Resolve [the bundled skill](../../../../upstream/impeccable/SKILL.md) relative to this file. Its base is the directory `upstream/impeccable` inside this plugin. Read that SKILL.md, then only the playbook appropriate to the request. Run its context launcher once per session with the user's project as cwd, if available.
 
 Every upstream example referring to `.claude/skills/impeccable/scripts/` resolves to the bundled skill's `scripts/` directory, not a guessed path in the user's project. Use `sh <resolved-bundled-base>/scripts/impeccable ...` on POSIX or its original `.cmd` launcher on Windows. Quote filesystem paths. Do not require a separately installed `/impeccable` command. Do not run upstream pin, update, installation or hook configuration as a side effect of UI work.
 
@@ -24,9 +24,9 @@ This local gate takes precedence over an upstream playbook's instruction to buil
 
 Read `design:states` for every UI change. For new screens and substantial changes, persist the matrix with a relative link from DESIGN.md. For a small refinement, reuse the existing matrix or assess the affected states in the work report. An unrelated missing screen becomes a finding, not extra implementation work.
 
-Read `responsive.md` in this folder with the Read tool for every UI change. Reuse the project's breakpoint scale, check intermediate widths and the edges of changed breakpoints, and cover representative alternate states. Record the widths actually checked.
+Read `visual/responsive.md` in `references/` with the Read tool for every UI change. Reuse the project's breakpoint scale, check intermediate widths and the edges of changed breakpoints, and cover representative alternate states. Record the widths actually checked.
 
-The design workflow specifies interaction behavior. When implementation changes business rules, handlers, data, API calls or state transitions, follow the project's behavior/test workflow (including `craft:atdd` when installed and applicable). For visual-only product edits, explicitly load `design:style` with the Skill tool before editing components, even when the user entered through the design hub; the craft hook checks the loaded flow, not a prose mention. Do not edit or bypass craft hooks from this plugin. If an older installed hook does not recognize design:style, report the exact conflict rather than claiming compatibility.
+The design workflow specifies interaction behavior. When implementation changes business rules, handlers, data, API calls or state transitions, follow the project's behavior/test workflow (including `code:code` when installed). For visual-only product edits, explicitly load `design:style` with the Skill tool before editing components, even when the user entered through the design hub; the `test-first` hook of the plugin `code` checks the loaded flow, not a prose mention. Do not edit or bypass the hooks of another plugin. If an older installed hook does not recognize design:style, report the exact conflict rather than claiming compatibility.
 
 Functional automated tests, including component and E2E tests, assert behavior, meaningful visible outcomes and accessibility semantics. They must not assert decorative appearance such as a button being blue, exact dimensions, spacing, CSS classes or animation timing. Review those visually. Dedicated screenshot/visual-regression testing is a separate explicit user request, never an automatic addition to the behavior suite.
 

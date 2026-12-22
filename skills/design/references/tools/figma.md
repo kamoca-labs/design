@@ -4,7 +4,7 @@ Follow `design:connect` and consult the [official MCP documentation](https://dev
 
 The documented remote endpoint is `https://mcp.figma.com/mcp`; verify it and the client's configuration schema before editing MCP settings. Use existing session tools when connected instead of adding a duplicate server.
 
-[The MCP example](../assets/figma.mcp.example.json) is a merge fragment for Claude Code, not an instruction to replace the existing config. Verify the endpoint/schema and authenticate through the client's supported flow. No credentials are bundled.
+[The MCP example](../../assets/figma.mcp.example.json) is a merge fragment for Claude Code, not an instruction to replace the existing config. Verify the endpoint/schema and authenticate through the client's supported flow. No credentials are bundled.
 
 For a design URL, resolve the exact file/node. Obtain structured context and a visual reference; inspect variables, layout, component variants and Code Connect mappings when available. Reuse real project components and tokens rather than blindly pasting framework-specific generated output.
 

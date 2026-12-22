@@ -2,7 +2,7 @@
 
 **Rule:** equivalent user tasks have equivalent interaction and visual patterns across the product.
 
-Read the shared workflow (`workflow.md` in this folder) with the Read tool. Inspect existing components and real usage before inventing a new pattern. For the affected screen, load `design:states` with the Skill tool and read `responsive.md` in this folder with the Read tool.
+Read the shared workflow (`workflow.md` in this folder) with the Read tool. Inspect existing components and real usage before inventing a new pattern. For the affected screen, load `design:states` with the Skill tool and read `visual/responsive.md` in `references/` with the Read tool.
 
 | Pattern | Define |
 |---|---|

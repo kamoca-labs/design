@@ -25,7 +25,7 @@ claude plugin install design@kamoca
 
 The commands appear in the next session. Update steps are in the [marketplace guide](https://github.com/kamoca-labs/marketplace/blob/main/USAGE.md#update-after-editing). Impeccable is bundled; a separate installation is not required.
 
-With craft's `atdd-first` hook enabled, use craft 0.16.0 or later. Python 3.9+ is needed only for this repository's verification script. Optional design tools have their own runtime and authentication requirements.
+Python 3.9+ is needed only for this repository's verification script. Optional design tools have their own runtime and authentication requirements.
 
 ## Overview
 
@@ -33,7 +33,7 @@ Design systems and complete interfaces, with **a reviewable mockup before produc
 
 `/design:setup` records the existing system in DESIGN.md. Token files and components define runtime values; the document explains their roles. Missing documentation does not authorize replacing an established identity.
 
-The plugin extends pinned Impeccable guidance with setup, alternating backgrounds, state coverage, responsive checks and mockup approval. Behavior follows the project's test workflow, including `/craft:atdd` when applicable. Visual-only work uses `/design:style`.
+The plugin extends pinned Impeccable guidance with setup, alternating backgrounds, state coverage, responsive checks and mockup approval. Behavior follows the project's test workflow, including `/code:code` when the plugin `code` is installed. Visual-only work uses `/design:style`.
 
 ## Commands
 
@@ -50,21 +50,46 @@ The plugin extends pinned Impeccable guidance with setup, alternating background
 
 Plugin commands carry the prefix: `/design:design`, not `/design` alone.
 
+### Agents
+
+You and the session draw the desktop version together, with `/design:mockup`: every state, changed in conversation until you approve the idea. An agent cannot talk to you, so it enters only after that, to draw the other widths and the dark theme. One agent at a time per document.
+
+| Agent | Use |
+|---|---|
+| `design:figcraft-designer` | The default. Draws the variants of an approved screen in FigCraft |
+| `design:figma-designer` | Only when the project gives a Figma file or link. Reads a design, or draws the variants |
+
+The model of an agent is not fixed: the session chooses it at each start, a middle one for a screen with a design system and clear rules, and its own model for a complex screen.
+
 ### References
 
 These files are not skills. They are not in the skill listing, so they cost no context until Claude reads them. The entry skills link them, and Claude reads only the file that the case needs. State and responsive assessment apply to every UI change.
 
+All paths are under `skills/design/references/`.
+
+#### `flow/`
+
 | Reference | Topic |
 |---|---|
-| `skills/design/references/workflow.md` | Shared context, approval and verification workflow |
-| `skills/design/references/colors.md` | Alternating neutral backgrounds, paired foregrounds, actions, statuses and themes |
-| `skills/design/references/contrast.md` | Measured text, control and focus contrast on actual backgrounds |
-| `skills/design/references/typography.md` | Text roles, loading, hierarchy, reading, localization and numeric content |
-| `skills/design/references/patterns.md` | Navigation, forms, tables, filters, dialogs, feedback and assets |
-| `skills/design/references/motion.md` | Purposeful animation, shared tokens, interruption and reduced motion |
-| `skills/design/references/responsive.md` | Shared breakpoints, content-driven adaptation and intermediate widths |
-| `skills/design/references/figma.md` | Structured context, variables, assets, component mappings and requested canvas work |
-| `skills/design/references/figcraft.md` | State board (every state at every breakpoint, in every theme), frames, auto layout, components, prototypes, rendered checks and offline coverage audit |
+| `flow/workflow.md` | Shared context, approval and verification workflow |
+| `flow/patterns.md` | Navigation, forms, tables, filters, dialogs, feedback and assets |
+
+#### `visual/`
+
+| Reference | Topic |
+|---|---|
+| `visual/colors.md` | Alternating neutral backgrounds, paired foregrounds, actions, statuses and themes |
+| `visual/contrast.md` | Measured text, control and focus contrast on actual backgrounds |
+| `visual/typography.md` | Text roles, loading, hierarchy, reading, localization and numeric content |
+| `visual/motion.md` | Purposeful animation, shared tokens, interruption and reduced motion |
+| `visual/responsive.md` | Shared breakpoints, content-driven adaptation and intermediate widths |
+
+#### `tools/`
+
+| Reference | Topic |
+|---|---|
+| `tools/figma.md` | Structured context, variables, assets, component mappings and requested canvas work |
+| `tools/figcraft.md` | State board (every state at every breakpoint, in every theme), frames, auto layout, components, prototypes, rendered checks and offline coverage audit |
 
 ## Rules
 
@@ -79,7 +104,7 @@ These files are not skills. They are not in the skill listing, so they cost no c
 | Rendered verification | Inspect affected routes, widths, themes and states. Report evidence and checks that could not run |
 | Preserve scope | Reuse existing tokens and components. Report unrelated defects rather than turning a small change into a redesign |
 
-These are skill instructions. This version installs no design detector hook or mechanical mockup-approval gate. The craft hook recognizes the loaded `design:style` flow; it does not independently validate approval records.
+These are skill instructions. This version installs no design detector hook or mechanical mockup-approval gate. The `test-first` hook of the plugin `code` recognizes the loaded `design:style` flow; it does not independently validate approval records.
 
 ## Project artifacts
 
@@ -107,7 +132,7 @@ The root CLAUDE.md is maintainer guidance; runtime instructions live in skills. 
 |---|---|
 | `.claude-plugin/plugin.json` | Metadata and version |
 | `skills/<command>/SKILL.md` | Entry skills, one for each public command |
-| `skills/design/references/` | Shared workflow and domain references that the entry skills link |
+| `skills/design/references/` | Shared workflow and domain references that the entry skills link, in `flow/`, `visual/` and `tools/` |
 | `skills/setup/assets/DESIGN.md` | Project-system template |
 | `skills/states/assets/surface.md` | State contract template |
 | `skills/design/assets/theme.css` | Paired neutral-background example |
