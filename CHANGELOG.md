@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.0.0 (2026-12-22)
+
+All the kamoca plugins move to 3.0.0 together. There is no 1.x or 2.x.
+
+### Added
+
+- Agents `design:figcraft-designer` (the default) and `design:figma-designer`. They draw the other widths and themes of a screen after the user approved its desktop version. The session chooses their model at each start.
+
+### Changed
+
+- `/design:mockup` has two rounds. The session draws the desktop version of every state together with the user. After the approval of the idea, a designer agent draws the variants.
+- The names of the behavior workflow are the ones of the plugin `code`, not `craft:atdd`.
+- The references of `design` are grouped by domain in `flow/`, `visual/` and `tools/`, with the same file names. `scripts/verify.py` checks the layout and the references that the skills and agents cite.
+
 ## 0.3.1 (2026-12-11)
 
 ### Bug fixes
