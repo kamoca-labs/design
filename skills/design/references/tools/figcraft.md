@@ -32,7 +32,7 @@ Use an open-window mode when the user wants the running editor changed.
 
 ## Register and verify
 
-Machine paths and ports are local facts: register the server in the local scope, for example `claude mcp add -s local figcraft -- /abs/path/FigCraft.AppImage cli mcp --attach 7979 --timeout 300`. Merge only the chosen server and preserve the others. [The MCP example](../assets/figcraft.mcp.example.json) shows the shape; replace the placeholder path.
+Machine paths and ports are local facts: register the server in the local scope, for example `claude mcp add -s local figcraft -- /abs/path/FigCraft.AppImage cli mcp --attach 7979 --timeout 300`. Merge only the chosen server and preserve the others. [The MCP example](../../assets/figcraft.mcp.example.json) shows the shape; replace the placeholder path.
 
 For the control port, the app must stay running. Start it in a terminal that persists (a terminal tab or the launcher's launch options), not in a command run from the chat or a background task of the session, which ends with it. Only one window can own the port; a second one logs `Address already in use`. Check with `ss -ltn | grep 7979`.
 
